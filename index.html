@@ -140,6 +140,9 @@
       </label>
     </div>
     <div class="row">
+      <label> Signatur-Groesse in % (bezogen auf Feldbreite)
+        <input id="signatureScale" type="number" value="90" min="10" max="150" step="5" />
+      </label>
       <label id="signatureFixedDateLabel" class="hidden"> Fixes Datum (YYYY-MM-DD)
         <input id="signatureFixedDate" type="date" />
       </label>
@@ -447,6 +450,8 @@
         const signatureDateMode = document.getElementById("signatureDateMode").value;
         const signatureFixedDateRaw = document.getElementById("signatureFixedDate").value.trim();
         const signatureFixedDate = formatFixedDate(signatureFixedDateRaw);
+        const signatureScaleRaw = Number(document.getElementById("signatureScale").value || 90);
+        const signatureScale = Math.min(150, Math.max(10, signatureScaleRaw)) / 100;
 
         const outNameSingle = document.getElementById("filename").value.trim() || "filled.pdf";
         const outNameBase = document.getElementById("filenameBase").value.trim() || "arbeitszeit";
@@ -595,8 +600,8 @@
 
             signatureRects.forEach(rect => {
               const padding = 1;
-              const imageAreaX = rect.x + rect.width * 0.2 + padding;
-              const imageAreaW = rect.width * 0.8 - padding * 2;
+              const imageAreaX = rect.x + rect.width * (1 - signatureScale) + padding;
+              const imageAreaW = rect.width * signatureScale - padding * 2;
               const imageAreaH = rect.height - padding * 2;
               const scale = Math.min(imageAreaW / imgW, imageAreaH / imgH);
               const drawW = imgW * scale;
